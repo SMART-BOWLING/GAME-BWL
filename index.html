@@ -1,667 +1,956 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Данные по дате – 16 таблиц</title>
-  <style>
-    /* УБИРАЕМ ПОВОРОТ И FIXED - ОСНОВНАЯ ПРОБЛЕМА СКРОЛЛА */
-    * {
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-    }
-    
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      position: relative;
-    }
-    
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f6fa;
-      padding: 10px;
-      color: #333;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      touch-action: pan-x pan-y;
-    }
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SKYMALL | Мониторинг</title><style>
+*{box-sizing:border-box} :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172334;background:#eef1f5;--red:#dc143c;--navy:#25394d;--cell:46px;--lane:52px;--sum:86px} body{margin:0} .app{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden} header,.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap} header{justify-content:space-between} .brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px;object-fit:contain}.brand strong{font-size:19px;letter-spacing:.03em}.brand small{display:block;color:#687587;font-size:11px} .controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap} button,input,select{font:inherit;color:inherit;border:1px solid #d6dde5;background:white;border-radius:8px;min-height:40px;padding:8px 12px} button{cursor:pointer} button:active{background:#e1e7ef} button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #557fa8} .toolbar{justify-content:space-between}.metric{font-size:12px;color:#687587}.metric strong{font-size:19px;color:#172334;margin-left:8px;font-variant-numeric:tabular-nums}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#536174}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:12px;height:12px;border-radius:3px;border:1px solid #d6dde5}.cycle{background:#25394d;color:white}.off{background:#fff0f2;color:#c3193b}.unknown{background:#e9edf2;color:#8793a2}.on{background:white}.viewport{flex:1;min-height:0;overflow:auto;background:white;border:1px solid #d6dde5;border-radius:12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch} table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;min-width:100%;font-variant-numeric:tabular-nums} th,td{height:34px;min-width:var(--cell);width:var(--cell);text-align:center;border-right:1px solid #e0e5eb;border-bottom:1px solid #e0e5eb;font-size:12px;padding:0;white-space:nowrap} thead th{position:sticky;top:0;background:#f4f6f9;z-index:3;height:42px} thead button{border:0;background:transparent;padding:4px;min-height:36px;width:100%;font-size:11px} thead button small{display:block;color:#64748b} .lane,.sum{position:sticky;z-index:2;background:#f8fafc;font-weight:650}.lane{left:0;width:var(--lane);min-width:var(--lane);max-width:var(--lane);color:#fff;background:var(--red)}.sum{left:var(--lane);width:var(--sum);min-width:var(--sum);max-width:var(--sum);box-shadow:2px 0 4px #17233412} thead .lane,thead .sum{z-index:5;background:#25394d;color:white} td{cursor:pointer} td.mixed{background:linear-gradient(to right,#25394d var(--active),#fff var(--active),#fff var(--online),#fff0f2 var(--online),#fff0f2 var(--known),#e9edf2 var(--known));color:#172334} td.mixed span{background:#ffffffdf;border-radius:4px;padding:2px 4px;font-weight:700} .hourstart{border-left:2px solid #aab6c4} #status:empty,#detail:empty{display:none} #status,#detail{font-size:12px;padding:8px 12px;border-radius:8px;background:#fff} #status.error{color:#b91c35;background:#fff0f2}  @media(max-width:600px){:root{--lane:40px;--sum:68px;--cell:44px}.app{gap:8px;padding:8px}.brand strong{font-size:16px}.brand img{width:30px;height:30px}.controls{width:100%}.controls input{flex:1;min-width:115px}.legend{gap:8px;font-size:10px} th,td{height:32px}.metric strong{font-size:16px}} @media(max-height:550px) and (orientation:landscape){.app{gap:5px;padding:5px max(8px,env(safe-area-inset-right)) 5px max(8px,env(safe-area-inset-left))}.brand small{display:none}.brand img{width:26px;height:26px}.brand strong{font-size:15px}button,input,select{min-height:32px;padding:4px 8px;font-size:12px}.toolbar{gap:5px}th,td{height:23px}thead th{height:32px}thead button{min-height:28px}.legend{font-size:10px}.metric strong{font-size:15px}} 
+.app{gap:6px;padding:6px} header{justify-content:flex-start} header .controls{width:100%;gap:4px;flex-wrap:wrap} header button,header input,header select{min-height:32px;padding:4px 8px;font-size:12px;border-radius:6px} header button{min-width:32px} header input{flex:0 1 auto;min-width:112px} header select{max-width:115px} @media(max-width:600px){.app{padding:4px;gap:4px} header .controls{gap:3px} header button,header input,header select{min-height:34px;padding:3px 5px;font-size:12px} header input{min-width:110px} } @media(orientation:landscape) and (max-height:550px){.app{padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left))} header button,header input,header select{min-height:28px}}
 
-    /* Контейнер занимает всю доступную высоту */
-    .container {
-      width: 100%;
-      height: calc(100vh - 20px);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;margin:0}
+.app{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));gap:4px}
+header,#status,#detail{flex:none} #status,#detail{padding:3px 6px;font-size:10px;line-height:1.2}
+.viewport{overflow-x:auto;overflow-y:hidden;overscroll-behavior:none;touch-action:pan-x;-webkit-overflow-scrolling:auto;min-height:0;flex:1}
+#table{height:100%;} #table th,#table td{height:auto;line-height:1; padding:0} #table thead tr{height:8%} #table tbody tr{height:6.57142857%} #table thead button{min-height:0;height:100%;padding:0 2px;line-height:1;font-size:clamp(8px,2.6dvh,11px)} #table thead button small{font-size:inherit} #table tbody th{font-size:clamp(8px,3dvh,12px)}
+@media(max-height:400px){header button,header input,header select{min-height:24px;padding:2px 5px;font-size:11px} .app{gap:2px} #table thead button small{display:inline;margin-left:2px}}
 
-    /* ОБНОВЛЕННЫЙ СТИЛЬ ДЛЯ СКРОЛЛА */
-    .table-wrapper {
-      flex: 1;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid #d7dce3;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      background: white;
-      position: relative;
-    }
+/* Equal-height lanes, independent of native table row distribution. */
+#table{display:block;height:auto;min-width:100%;width:max-content}
+#table thead,#table tbody{display:block}
+#table thead tr,#table tbody tr{display:flex;height:var(--lane-height,20px);width:max-content;min-width:100%}
+#table thead tr{height:var(--heading-height,28px)}
+#table th,#table td{display:flex;align-items:center;justify-content:center;flex:0 0 var(--cell);height:100%;min-height:0;max-height:100%;overflow:hidden}
+#table .lane{flex-basis:var(--lane)} #table .sum{flex-basis:var(--sum)}
+#table thead button{display:block;overflow:hidden;max-height:100%}
+#table tbody th{font-size:min(12px,calc(var(--lane-height,20px) * .65))}
 
-    /* Убираем min-width чтобы таблица могла расширяться */
-    table {
-      border-collapse: collapse;
-      table-layout: fixed;
-      background-color: white;
-      width: auto;
-      min-width: 100%;
-    }
+.app{gap:4px;padding: calc(env(safe-area-inset-top, 0px) + 6px) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+header{order:3;flex:none} #status,#detail{order:2} .viewport{order:1}
+header .controls{display:flex;flex-wrap:nowrap;width:100%;gap:4px;align-items:center}
+header button,header input,header select{min-height:44px;height:44px;font-size:14px;padding:4px 8px;touch-action:manipulation}
+header button{min-width:44px;flex:0 0 44px} header input{flex:1;min-width:0;width:130px} header select{min-width:0;max-width:none;flex:1}
+@media(max-width:480px){header .controls{flex-wrap:wrap} header input{flex:1 1 100px} header select{flex:1 1 40%}}
+#table tbody th{font-size:clamp(5px,calc(var(--lane-height,20px) * .65),12px)}
 
-    td, th {
-      height: 22px;
-      text-align: center;
-      font-size: 11px;
-      border: 1px solid #d7dce3;
-      box-sizing: border-box;
-      white-space: nowrap;
-      vertical-align: middle;
-      position: relative;
-      transition: background-color 0.2s ease;
-      padding: 0 3px;
-    }
+/* Fill available width without shrinking timeline cells below their minimum. */
+#table{width:max(100%,calc(var(--lane) + var(--sum) + var(--column-count,24) * var(--cell)))}
+#table thead tr,#table tbody tr{width:100%;min-width:0}
+#table th:not(.lane):not(.sum),#table td{flex:1 0 var(--cell);min-width:var(--cell)}
+/* Reliable mobile header taps; horizontal swipes remain native. */
+#table thead button{touch-action:pan-x;position:relative;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#table thead button small{pointer-events:none}
+#table thead th[data-start]{touch-action:pan-x}
 
-    th {
-      background-color: #ecf0f1;
-      color: #1a2f40;
-      font-weight: 600;
-    }
+/* Settings dialog, outside the scrolling table. */
+#settings{border:1px solid #d6dde5;border-radius:14px;padding:16px;width:min(380px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:#172334;background:#fff;box-shadow:0 12px 48px #17233440}
+#settings::backdrop{background:#17233466}
+.settings-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:650}
+#settings .controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;width:100%}
+#settings button,#settings input,#settings select{height:44px;min-height:44px;min-width:0;width:100%;font-size:14px;touch-action:manipulation}
+#settings label{grid-column:1/-1;display:grid;gap:4px;font-size:12px;color:#536174}
+#settings #refresh{grid-column:1/-1}
+#settingsClose{width:44px!important}
+#table thead #settingsOpen{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border:0;border-radius:0;color:inherit;background:transparent;touch-action:manipulation;padding:0}
+#settingsOpen svg{width:18px;height:18px;max-height:85%;pointer-events:none}
 
-    /* Фиксированные первые два столбца */
-    #main-table th:nth-child(1),
-    #main-table td:nth-child(1),
-    #main-table th:nth-child(2),
-    #main-table td:nth-child(2) {
-      position: sticky;
-    }
-    #main-table th:nth-child(1),
-    #main-table td:nth-child(1) {
-      left: 0;
-      z-index: 10;
-      background-color: #dc143c;
-      color: white;
-      width: 40px;
-      min-width: 40px;
-      max-width: 40px;
-    }
-    #main-table th:nth-child(2),
-    #main-table td:nth-child(2) {
-      left: 40px;
-      z-index: 9;
-      background-color: #2c3e50;
-      color: white;
-      width: 80px;
-      min-width: 80px;
-      max-width: 80px;
-      overflow: hidden;
-    }
+/* Settings: inline Lucide SVG icons, no CDN dependency. */
+#settings{padding:18px;border-radius:16px;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overscroll-behavior:contain;touch-action:pan-y}
+#settings .settings-title{font-size:18px;margin-bottom:14px}
+#settings .controls{grid-template-columns:minmax(0,1fr);gap:14px}
+#settings .ui-icon{width:20px;height:20px;flex:none;pointer-events:none}
+#settings .field-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#536174}
+#settings .field-label .ui-icon{width:16px;height:16px}
+#settings .date-field,#settings label{display:grid;gap:6px;min-width:0}
+#settings .date-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+#settings button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:8px}
+#settings input,#settings select{font-size:16px;padding:0 10px;border-radius:8px;max-width:100%;margin:0}
+#settings input[type=date]{display:block;appearance:auto;-webkit-appearance:auto;text-align:center}
+#settings .select-wrap{position:relative;display:block;min-width:0}
+#settings select{appearance:none;-webkit-appearance:none;padding-right:36px}
+#settings .select-wrap>.ui-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#536174}
+#settings #settingsClose{border:0;background:#f1f4f7}
+#settings #refresh{background:#25394d;color:white;border-color:#25394d;font-weight:600}
+@media(orientation:landscape) and (max-height:550px){#settings{width:min(560px,calc(100% - 32px));padding:12px 16px}#settings .settings-title{margin-bottom:8px}#settings .controls{grid-template-columns:1fr 1fr;gap:8px 12px}#settings .date-field{grid-column:1/-1}#settings label{grid-column:auto}#settings #refresh{grid-column:1/-1}}
 
-    /* Заголовки должны быть выше всех */
-    #letter-row th:nth-child(1),
-    #letter-row th:nth-child(2) {
-      z-index: 11 !important;
-    }
-    
-    #time-row th:nth-child(1),
-    #time-row th:nth-child(2) {
-      z-index: 10 !important;
-    }
+/* Responsive landscape stage, including the settings overlay. */
+#stage{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;container-type:size}
+#stage.rotated{inset:auto;left:50%;top:50%;width:var(--screen-h);height:var(--screen-w);transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
+#stage .app{height:100%;width:100%;padding:6px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+#stage.rotated .app{padding:max(6px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom))}
+#stage .viewport,#stage #table thead button,#stage #table thead th[data-start]{touch-action:auto}
+#settingsShade{position:absolute;inset:0;z-index:20;background:#17233466;display:none}
+#settingsShade.visible{display:block}
+#stage #settings{position:absolute;inset:0;margin:auto;z-index:21;width:min(400px,calc(100% - 24px));height:max-content;max-height:calc(100% - 20px);padding:14px;overflow:auto;overscroll-behavior:contain;touch-action:auto}
+#stage #settings .settings-title{font-size:17px;gap:8px;margin-bottom:10px}
+#stage #settings .controls{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#stage #settings .date-field,#stage #settings label{min-width:0;grid-column:1/-1}
+#stage #settings .date-nav{grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
+#stage #settings button,#stage #settings input,#stage #settings select{box-sizing:border-box;height:44px;min-height:44px;min-width:0;max-width:100%;font-size:16px;line-height:normal;margin:0}
+#stage #settings input[type=date]{width:100%;padding:0 4px;text-align:center}
+#stage #settings input[type=date]::-webkit-date-and-time-value{text-align:center;min-width:0}
+#stage #settings .ui-icon{display:block;width:20px;height:20px;flex:0 0 20px;pointer-events:none}
+#stage #settings .field-label .ui-icon{width:16px;height:16px;flex-basis:16px}
+#stage #settings .select-wrap>.ui-icon{width:17px;height:17px}
+#stage #settings #refresh{grid-column:1/-1}
+#stage #settingsClose{flex:0 0 44px}
+@container (min-width:480px) and (max-height:550px){
+ #stage #settings{width:min(570px,calc(100% - 28px));padding:10px 14px}
+ #stage #settings .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+ #stage #settings label{grid-column:auto}
+ #stage #settings .date-field{grid-column:1/-1}
+ #stage #settings .settings-title{margin-bottom:6px}
+}
+#stage #table thead #settingsOpen svg{width:20px;height:20px;max-width:80%;max-height:85%;flex:none}
 
-    #letter-row th:nth-child(1),
-    #letter-row th:nth-child(2),
-    #time-row th:nth-child(1),
-    #time-row th:nth-child(2) {
-      background-color: #ecf0f1 !important;
-      color: #2c3e50 !important;
-      border: 0px solid #d7dce3 !important;
-    }
+/* Explicit viewport geometry; no percentage translation or intrinsic stage sizing. */
+html,body{position:static;width:100%;height:100%;margin:0;overflow:hidden}
+#stage,#stage.rotated{position:fixed;inset:auto;left:0;top:0;width:var(--stage-w,100vw);height:var(--stage-h,100dvh);transform:none;transform-origin:0 0;container-type:normal}
+#stage.rotated{transform:translateX(var(--screen-w)) rotate(90deg)}
+#stage .app,#stage.rotated .app{padding:6px 4px 4px;min-width:0;min-height:0}
+#stage .viewport{width:100%;min-width:0;max-width:100%;}
+#stage #settings{width:min(420px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 16px);height:auto;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;padding:12px;overflow:auto}
+#stage #settings .controls{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
+#stage #settings .date-nav{width:100%;min-width:0;grid-template-columns:44px minmax(0,1fr) 44px}
+#stage #settings .date-nav button{padding:0}
+#stage #settings .select-wrap,#stage #settings select{width:100%;min-width:0}
+#stage #settings select{padding:0 32px 0 10px}
+#stage #settings .select-wrap>.ui-icon{right:10px;flex:none}
+#stage #settings input[type=date]{min-inline-size:0;max-inline-size:100%;font-size:16px}
+#stage #settings input[type=date]::-webkit-datetime-edit{padding:0}
+#stage #settings .settings-title{margin-bottom:8px}
+#stage.wide-menu #settings{width:min(580px,calc(100% - 24px))}
+#stage.wide-menu #settings .controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+#stage.wide-menu #settings label{grid-column:auto}
+#stage.wide-menu #settings .date-field{grid-column:1/-1}
+#stage #settings .field-label{line-height:1.25;white-space:normal}
 
-    #letter-row th:nth-child(n+3) {
-      background-color: #ecf0f1 !important;
-      color: #2c3e50;
-      border: 1px solid #e0e0e0 !important;
-      width: 22px;
-      min-width: 22px;
-      max-width: 22px;
-      z-index: 8;
-      position: sticky;
-      top: 0;
-    }
-    
-    #time-row th:nth-child(n+3) {
-      white-space: normal;
-      padding: 2px 1px;
-      line-height: 1;
-      vertical-align: middle;
-      border: 1px solid #e0e0e0;
-      width: 22px;
-      min-width: 22px;
-      max-width: 22px;
-      position: sticky;
-      top: 22px; /* высота первой строки заголовка */
-      z-index: 7;
-    }
-    
-    #time-row th div {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    #time-row th .hour {
-      font-size: 10px;
-      font-weight: bold;
-    }
-    #time-row th .minute {
-      font-size: 10px;
-    }
+/* Compact controls, sized against the actual rotated stage. */
+#stage .app,#stage.rotated .app{padding:4px;}
+#stage #settings,#stage.wide-menu #settings{width:min(400px,calc(100% - 16px));padding:10px 12px;border-radius:12px;max-height:calc(100% - 16px)}
+#stage #settings .settings-title{font-size:16px;margin-bottom:6px;line-height:1.2}
+#stage #settings .controls{gap:7px 10px}
+#stage #settings .date-field,#stage #settings label{gap:4px}
+#stage #settings .field-label{font-size:12px;gap:5px}
+#stage #settings .date-nav{grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}
+#stage #settings button,#stage #settings input,#stage #settings select{height:44px;min-height:44px;font-size:16px;border-radius:7px}
+#stage #settings #settingsClose{width:44px;flex:0 0 44px;padding:0}
+#stage #settings .ui-icon{width:18px;height:18px;flex:0 0 18px}
+#stage #settings .field-label .ui-icon{width:14px;height:14px;flex-basis:14px}
+#stage #settings .select-wrap>.ui-icon{width:16px;height:16px}
+#stage #settings #refresh{font-size:14px}
+#stage #settings :focus:not(:focus-visible){outline:none}
 
-    .hidden-column {
-      display: none !important;
-    }
-    .active-cell {
-      background-color: #2c3e50;
-      color: #fff;
-      font-weight: 700;
-    }
-    td.hover-row, th.hover-row,
-    td.hover-col, th.hover-col {
-      background-color: #fa849c !important;
-    }
+/* Apple-inspired color and visual treatment only — original geometry unchanged. */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  color:#1d1d1f;
+  background:#f5f5f7;
+  --red:#f5f5f7;
+  --navy:#1d1d1f;
+  --accent:#0071e3;
+  --state-cycle:#79c99c;
+  --state-online:#ffffff;
+  --state-offline:#fbe1df;
+  --state-unknown:#ececef;
+  --soft-line:#e6e6ea;
+  color-scheme:light;
+}
+body { background:#f5f5f7 }
+.brand strong { color:#1d1d1f; letter-spacing:-.025em }
+.brand small,.metric,.legend { color:#747479 }
+.metric strong { color:#1d1d1f }
+button,input,select {
+  background:#f5f5f7;
+  color:#1d1d1f;
+  border-color:#e5e5e9;
+  border-radius:9px;
+}
+button:active { background:#e9e9ee }
+button:focus-visible,input:focus-visible,select:focus-visible { outline-color:var(--accent) }
+.viewport {
+  background:#fff;
+  border-color:#dfdfe4;
+  border-radius:10px;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+  scrollbar-color:#c7c7cc transparent;
+}
+th,td { border-color:var(--soft-line); color:#1d1d1f }
+thead th { background:#f5f5f7; color:#55555b }
+thead button { background:transparent; color:#48484d }
+thead button small { color:var(--accent) }
+thead button:disabled { opacity:1 }
+.lane { background:#f5f5f7; color:#3a3a3c; font-weight:600 }
+.sum { background:#fafafa; color:#1d1d1f; box-shadow:2px 0 4px rgba(0,0,0,.035) }
+thead .lane,thead .sum { background:#eaeaec; color:#3a3a3c }
+.hourstart { border-left-color:#d1d1d6 }
+.cycle { background:var(--state-cycle); color:#1d1d1f }
+.on { background:var(--state-online) }
+.off { background:var(--state-offline); color:#a34540 }
+.unknown { background:var(--state-unknown); color:#8e8e93 }
+.swatch { border-color:#e0e0e5 }
+td.mixed {
+  background:linear-gradient(to right,
+    var(--state-cycle) var(--active),
+    var(--state-online) var(--active),
+    var(--state-online) var(--online),
+    var(--state-offline) var(--online),
+    var(--state-offline) var(--known),
+    var(--state-unknown) var(--known));
+  color:#1d1d1f;
+}
+td.mixed span { background:#ffffffdf; border-radius:4px; }
+#status,#detail { color:#636366; background:#fff; border-radius:8px }
+#status.error { background:#fff1f0; color:#a93434 }
+#settingsShade { background:rgba(29,29,31,.28); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px) }
+#settings::backdrop { background:rgba(29,29,31,.28) }
+#stage #settings,#stage.wide-menu #settings {
+  background:#fff;
+  color:#1d1d1f;
+  border-color:#e5e5ea;
+  border-radius:16px;
+  box-shadow:0 16px 48px rgba(0,0,0,.17);
+}
+#stage #settings .settings-title { color:#1d1d1f; font-weight:650; letter-spacing:-.02em }
+#stage #settings .field-label { color:#6e6e73; font-weight:550 }
+#stage #settings button,#stage #settings input,#stage #settings select {
+  background:#f5f5f7;
+  color:#1d1d1f;
+  border-color:#e5e5ea;
+  border-radius:10px;
+}
+#stage #settings .date-nav button { color:var(--accent) }
+#stage #settings .select-wrap>.ui-icon { color:#8e8e93 }
+#stage #settings #settingsClose { background:#f1f1f4; color:#6e6e73; border-radius:50% }
+#stage #settings #refresh { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600 }
+#stage #settings #refresh:active { background:#005bb8 }
+#stage #settings button:not(#refresh):active { background:#e8e8ec }
 
-    #date-picker {
-      width: 100%;
-      padding: 6px;
-      font-size: 12px;
-      font-family: 'Arial Black','Impact', sans-serif;
-      border: 1px solid #ecf0f1;
-      border-radius: 6px;
-      background-color: #ecf0f1;
-      color: #1a2f40;
-      box-sizing: border-box;
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-      outline: none;
-    }
-    #date-picker:hover {
-      background-color: #e0e0e0;
-    }
-    #date-picker::-webkit-calendar-picker-indicator {
-      filter: invert(0.3);
-      cursor: pointer;
-    }
+/* Settings rebuilt for the actual stage dimensions (including rotated phones). */
+#stage #settings, #stage.wide-menu #settings {
+  width:min(440px,calc(100% - 20px));
+  max-width:calc(100% - 20px);
+  max-height:calc(100% - 16px);
+  height:auto;
+  padding:14px;
+  box-sizing:border-box;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  touch-action:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+#stage #settings[open] { display:block }
+#stage #settings [hidden] { display:none!important }
+#stage #settings .settings-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:0 0 10px;
+  font-size:19px;
+  line-height:1.15;
+  min-width:0;
+}
+#stage #settings #settingsTitle { min-width:0; overflow-wrap:anywhere }
+#stage #settings #settingsClose {
+  flex:0 0 44px;
+  width:44px;
+  min-width:44px;
+  max-width:44px;
+  height:44px;
+  min-height:44px;
+  margin:0;
+}
+#stage #settings .menu-fields {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-auto-flow:row;
+  align-items:start;
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+#stage #settings .menu-fields > .menu-field {
+  display:grid;
+  grid-column:auto;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 44px;
+  align-content:start;
+  gap:5px;
+  min-width:0;
+  width:100%;
+  margin:0;
+}
+#stage #settings .menu-fields > .menu-field.date-field { grid-column:1/-1 }
+#stage #settings .field-label {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  line-height:16px;
+  font-size:12px;
+  white-space:normal;
+}
+#stage #settings .date-nav {
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  height:44px;
+}
+#stage #settings button,
+#stage #settings input,
+#stage #settings select {
+  box-sizing:border-box;
+  height:44px;
+  min-height:44px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  font-size:16px;
+  line-height:normal;
+}
+#stage #settings button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:0 10px;
+  white-space:normal;
+}
+#stage #settings .date-nav > button {
+  width:44px;
+  height:44px;
+  padding:0;
+  flex:none;
+}
+#stage #settings .date-nav > input[type=date] {
+  display:block;
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  min-width:0;
+  min-inline-size:0;
+  max-width:100%;
+  max-inline-size:100%;
+  overflow:hidden;
+  padding:0 5px;
+  text-align:center;
+  font-size:16px;
+}
+#stage #settings input[type=date]::-webkit-date-and-time-value {
+  display:block;
+  text-align:center;
+  min-width:0;
+  margin:0;
+}
+#stage #settings input[type=date]::-webkit-datetime-edit {
+  display:block;
+  min-width:0;
+  padding:0;
+  margin:0;
+}
+#stage #settings .select-wrap {
+  display:block;
+  position:relative;
+  min-width:0;
+  width:100%;
+  height:44px;
+}
+#stage #settings .select-wrap > select {
+  appearance:none;
+  -webkit-appearance:none;
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  padding:0 30px 0 10px;
+  width:100%;
+}
+#stage #settings .select-wrap > .ui-icon {
+  position:absolute;
+  pointer-events:none;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+}
+#stage #settings .menu-fields > .menu-actions {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+#stage #settings #cyclePaletteOpen {
+  justify-content:space-between;
+  padding:0 12px;
+  font-size:14px;
+  font-weight:550;
+}
+#stage #settings .cycle-preview {
+  display:block;
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  background:var(--state-cycle);
+  border:1px solid #00000016;
+}
+#stage #settings #cyclePaletteOpen .palette-button-text {
+  flex:1 1 auto;
+  min-width:0;
+  text-align:left;
+  line-height:1.1;
+}
+#stage #settings #refresh {
+  grid-column:auto;
+  min-width:0;
+  font-size:14px;
+}
+#stage #settings .palette-panel {
+  display:grid;
+  gap:12px;
+  min-width:0;
+  width:100%;
+}
+#stage #settings .palette-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  width:100%;
+}
+#stage #settings .palette-swatch {
+  --swatch:#79c99c;
+  background:var(--swatch);
+  color:#1d1d1f;
+  border:2px solid transparent;
+  border-radius:10px;
+  padding:0;
+  position:relative;
+  box-shadow:inset 0 0 0 1px #00000010;
+}
+#stage #settings .palette-swatch:active {
+  background:var(--swatch);
+  filter:brightness(.94);
+}
+#stage #settings .palette-swatch[aria-pressed="true"] {
+  border-color:#1d1d1f;
+}
+#stage #settings .palette-swatch[aria-pressed="true"]::after {
+  content:"✓";
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#ffffffd9;
+  color:#1d1d1f;
+  font-size:13px;
+  font-weight:700;
+}
+#stage #settings .custom-color-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 70px;
+  align-items:center;
+  gap:8px;
+  background:#f5f5f7;
+  border:1px solid #e5e5ea;
+  border-radius:10px;
+  padding:5px 5px 5px 12px;
+  min-width:0;
+  width:100%;
+}
+#stage #settings .custom-color-row > .custom-color-text {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  color:#3a3a3c;
+  font-size:14px;
+}
+#stage #settings #cycleHex { font-size:11px;color:#6e6e73;font-variant-numeric:tabular-nums }
+#stage #settings #cycleColorPicker {
+  width:70px;
+  min-width:0;
+  height:44px;
+  padding:3px;
+  border-radius:8px;
+  border:1px solid #dcdce2;
+  cursor:pointer;
+}
+#stage #settings #cycleColorPicker::-webkit-color-swatch-wrapper { padding:0 }
+#stage #settings #cycleColorPicker::-webkit-color-swatch { border:0; border-radius:5px }
+#stage #settings #cycleColorPicker::-moz-color-swatch { border:0; border-radius:5px }
+#stage #settings #cyclePaletteDone {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+  font-weight:600;
+  font-size:14px;
+}
+#stage.wide-menu #settings {
+  width:min(560px,calc(100% - 20px));
+  padding:12px 14px;
+}
+#stage.wide-menu #settings .menu-fields {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:9px 12px;
+}
+#stage.wide-menu #settings .menu-fields > .menu-actions { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+#stage.wide-menu #settings .palette-grid { grid-template-columns:repeat(8,minmax(0,1fr)) }
+#stage.wide-menu #settings .palette-panel { gap:9px }
 
-    /* Кнопки группировки */
-    .toggle-btn {
-      cursor: pointer;
-      user-select: none;
-      color: #fff;
-      background-color: #1a2f40;
-      border-radius: 3px;
-      font-weight: bold;
-      font-size: 11px;
-      line-height: 18px;
-      padding: 0 4px;
-      display: inline-block;
-      width: 8px;
-      height: 20px;
-      text-align: center;
-      transition: background-color 0.1s ease;
-    }
-    .toggle-btn:hover {
-      background-color: #dc143c;
-    }
 
-    .loading {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255,255,255,.3);
-      border-radius: 50%;
-      border-top-color: #fff;
-      animation: spin 1s ease-in-out infinite;
-    }
+/* A fixed-width visual date label avoids clipped native iOS date text.
+   The underlying native date input still opens the system calendar. */
+#stage #settings .date-display {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  width:100%;
+  height:44px;
+  overflow:hidden;
+  border:1px solid #e5e5ea;
+  border-radius:10px;
+  background:#f5f5f7;
+  color:#1d1d1f;
+}
+#stage #settings .date-display:focus-within { outline:2px solid var(--accent); outline-offset:-2px }
+#stage #settings #dateText {
+  display:block;
+  min-width:0;
+  padding:0 3px;
+  text-align:center;
+  font-size:15px;
+  font-weight:550;
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+  white-space:nowrap;
+  pointer-events:none;
+}
+#stage #settings .date-display > input#date {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  min-width:0;
+  max-width:100%;
+  padding:0;
+  margin:0;
+  border:0;
+  opacity:0;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#stage #settings .date-display > input#date::-webkit-calendar-picker-indicator {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+/* Every picker is inside the rotated stage — no OS calendar, select or color sheets. */
+#stage #settings .settings-title { min-height:44px }
+#stage #settings #settingsTitle { flex:1 1 auto; min-width:0 }
+#stage #settings #menuBack {
+  width:44px; min-width:44px; max-width:44px; flex:0 0 44px;
+  height:44px; min-height:44px; padding:0; border-radius:50%; color:var(--accent);
+}
+#stage #settings #dateOpen {
+  display:flex; align-items:center; justify-content:center;
+  height:44px; padding:0 5px; min-width:0; border-radius:10px;
+}
+#stage #settings .menu-select {
+  display:flex; align-items:center; justify-content:space-between;
+  height:44px; width:100%; min-width:0; padding:0 10px; text-align:left;
+  font-size:16px; font-weight:450;
+}
+#stage #settings .menu-select > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#stage #settings .menu-select > .ui-icon { color:#8e8e93; flex:0 0 16px; width:16px; height:16px }
+#stage #settings .picker-panel { display:grid; width:100%; min-width:0; gap:9px }
+#stage #settings .calendar-month {
+  display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:8px; align-items:center;
+}
+#stage #settings .calendar-month > button { padding:0; color:var(--accent); font-size:23px }
+#stage #settings #calendarMonthText {
+  text-align:center; font-size:16px; font-weight:600; text-transform:capitalize; min-width:0;
+}
+#stage #settings .calendar-weekdays,
+#stage #settings #calendarDays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px }
+#stage #settings .calendar-weekdays span { text-align:center; font-size:11px; color:#8e8e93; font-weight:550; line-height:16px }
+#stage #settings .calendar-day {
+  width:100%; min-width:0; height:37px; min-height:37px; padding:0;
+  border-radius:8px; border:1px solid transparent; font-size:14px;
+  background:#f5f5f7; font-variant-numeric:tabular-nums;
+}
+#stage #settings .calendar-day[data-today="true"] { color:var(--accent); border-color:#0071e340; font-weight:650 }
+#stage #settings .calendar-day[aria-pressed="true"],
+#stage #settings .picker-option[aria-pressed="true"] {
+  background:var(--accent); border-color:var(--accent); color:white; font-weight:600;
+}
+#stage #settings #calendarToday { background:#eaf3ff; color:var(--accent); font-weight:600; font-size:14px }
+#stage #settings .option-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; width:100%; min-width:0 }
+#stage #settings .option-grid.time-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#stage #settings .picker-option { font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; padding:0 4px; }
+#stage #settings .custom-color-controls {
+  display:grid; gap:7px; min-width:0; padding:9px 10px; border:1px solid #e5e5ea;
+  border-radius:11px; background:#f5f5f7;
+}
+#stage #settings .custom-color-heading {
+  display:flex; align-items:center; gap:8px; font-size:13px; color:#3a3a3c;
+}
+#stage #settings .custom-color-heading .cycle-preview { width:22px; height:22px; flex-basis:22px }
+#stage #settings .custom-color-heading #cycleHex { margin-left:auto; font-size:12px; color:#6e6e73 }
+#stage #settings .color-slider-row {
+  display:grid; grid-template-columns:86px minmax(0,1fr) 38px; grid-column:auto; align-items:center;
+  gap:7px; min-width:0; margin:0; font-size:11px; color:#55555b;
+}
+#stage #settings .color-slider-row > span { min-width:0; font-weight:550 }
+#stage #settings .color-slider-row > output { text-align:right; font-size:10px; font-variant-numeric:tabular-nums }
+#stage #settings .color-slider-row input[type=range] {
+  appearance:none; -webkit-appearance:none; display:block; height:26px; min-height:26px; min-width:0;
+  width:100%; border:0; background:transparent; margin:0; padding:0; cursor:pointer; touch-action:none;
+}
+#stage #settings input[type=range]::-webkit-slider-runnable-track {
+  height:8px; border-radius:10px; background:var(--slider-track,#d8d8df);
+}
+#stage #settings input[type=range]::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none; width:22px; height:22px; border:1px solid #d2d2d7;
+  border-radius:50%; margin-top:-7px; background:#fff; box-shadow:0 1px 3px #0002;
+}
+#stage #settings input[type=range]::-moz-range-track {
+  height:8px; border-radius:10px; background:var(--slider-track,#d8d8df);
+}
+#stage #settings input[type=range]::-moz-range-thumb {
+  width:20px; height:20px; border:1px solid #d2d2d7; border-radius:50%;
+  background:#fff; box-shadow:0 1px 3px #0002;
+}
+#stage #settings #cycleHue { --slider-track:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00) }
+#stage.wide-menu #settings .calendar-day { height:29px; min-height:29px; font-size:13px }
+#stage.wide-menu #settings .calendar-month > button { height:36px; min-height:36px }
+#stage.wide-menu #settings #calendarToday { height:36px; min-height:36px }
+#stage.wide-menu #settings .picker-panel { gap:6px }
+#stage.wide-menu #settings .option-grid.time-grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
+#stage.wide-menu #settings .custom-color-controls { padding:7px 10px; gap:4px }
+#stage.wide-menu #settings .color-slider-row input[type=range] { height:24px; min-height:24px }
 
-    .status-message {
-      display: none;
-      text-align: center;
-      padding: 8px;
-      margin: 8px 0;
-      border-radius: 4px;
-      background-color: #f8f9fa;
-      font-size: 12px;
-    }
 
-    .error {
-      background-color: #ffebee !important;
-      color: #c62828 !important;
-    }
+/* Date occupies the entire center track; only the arrow buttons are square. */
+#stage #settings .date-nav { grid-template-columns:44px minmax(0,1fr) 44px; grid-template-rows:44px }
+#stage #settings .date-nav > #prev { grid-column:1; grid-row:1; width:44px }
+#stage #settings .date-nav > #next { grid-column:3; grid-row:1; width:44px }
+#stage #settings .date-nav > #dateOpen {
+  grid-column:2; grid-row:1; justify-self:stretch;
+  width:100%; min-width:0; max-width:100%; height:44px; min-height:44px;
+  padding:0 6px;
+}
+#stage #settings #dateText { font-size:16px; font-weight:600 }
+/* Tap the former "Время" header to open the same calendar; no extra columns. */
+#stage #table thead #tableDateOpen {
+  display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%; min-width:0; min-height:0; max-height:100%;
+  border:0; border-radius:0; padding:0 2px;
+  background:transparent; color:var(--accent);
+  font-size:clamp(9px,2.9dvh,12px); font-weight:650;
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+  line-height:1; touch-action:manipulation;
+}
+#stage #table thead #tableDateOpen:active { background:#e3edfa }
 
-    .success {
-      color: #2e7d32;
-    }
 
-    /* ОПТИМИЗАЦИЯ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ */
-    @media (max-width: 768px) {
-      body { 
-        padding: 8px; 
-      }
-      
-      .container {
-        height: calc(100vh - 16px);
-      }
-      
-      .table-wrapper { 
-        border-radius: 6px;
-      }
-      
-      #main-table th:nth-child(1),
-      #main-table td:nth-child(1) { 
-        width: 35px; 
-        min-width: 35px; 
-        max-width: 35px; 
-      }
-      
-      #main-table th:nth-child(2),
-      #main-table td:nth-child(2) { 
-        left: 35px; 
-        width: 70px; 
-        min-width: 70px; 
-        max-width: 70px; 
-      }
-      
-      td, th { 
-        font-size: 10px; 
-        height: 20px; 
-        padding: 0 2px;
-      }
-      
-      #time-row th .hour, 
-      #time-row th .minute { 
-        font-size: 9px; 
-      }
-      
-      .toggle-btn { 
-        font-size: 10px; 
-        height: 18px; 
-        line-height: 16px; 
-      }
-      
-      #date-picker {
-        font-size: 11px;
-        padding: 5px;
-      }
-    }
+#stage #table thead button small.collapse-mark {
+  color:#d63b42;
+  font-weight:700;
+}
 
-    @media (max-width: 480px) {
-      body { 
-        padding: 5px; 
-      }
-      
-      .container {
-        height: calc(100vh - 10px);
-      }
-      
-      #main-table th:nth-child(1),
-      #main-table td:nth-child(1) { 
-        width: 30px; 
-        min-width: 30px; 
-        max-width: 30px; 
-      }
-      
-      #main-table th:nth-child(2),
-      #main-table td:nth-child(2) { 
-        left: 30px; 
-        width: 60px; 
-        min-width: 60px; 
-        max-width: 60px; 
-      }
-      
-      td, th { 
-        font-size: 9px; 
-        height: 18px; 
-      }
-      
-      .toggle-btn { 
-        font-size: 9px; 
-        height: 16px; 
-        line-height: 14px; 
-        padding: 0 3px;
-      }
-    }
 
-    /* Дополнительные стили для лучшего скролла на iOS */
-    .table-wrapper::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    
-    .table-wrapper::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 4px;
-    }
-    
-    .table-wrapper::-webkit-scrollbar-thumb {
-      background: #888;
-      border-radius: 4px;
-    }
-    
-    .table-wrapper::-webkit-scrollbar-thumb:hover {
-      background: #555;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div id="status" class="status-message"></div>
-    
-    <div class="table-wrapper">
-      <table id="main-table">
-        <thead>
-          <tr id="letter-row">
-            <th class="logo-cell" id="logo-wrapper" style="cursor: pointer;">
-              <img src="https://i.postimg.cc/SQ3RgNsQ/image.png" alt="Logo" style="width:35px;height:35px;border-radius:0;" />
-            </th>
-            <th>
-              <input type="date" id="date-picker" />
-            </th>
-          </tr>
-          <tr id="time-row">
-            <th>LANE</th>
-            <th id="overall-total">0ч 0м</th>
-          </tr>
-        </thead>
-        <tbody id="table-body"></tbody>
-      </table>
-    </div>
-  </div>
+#stage #settings .settings-heading {
+  display:flex; flex-direction:column; justify-content:center;
+  gap:3px; flex:1 1 auto; min-width:0;
+}
+#stage #settings .club-name {
+  color:#6e6e73; font-size:10px; line-height:1;
+  letter-spacing:.085em; font-weight:700;
+  white-space:nowrap;
+}
+#stage #settings #scaleOptions {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+#stage.wide-menu #settings #scaleOptions { grid-template-columns:repeat(3,minmax(0,1fr)) }
 
-  <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJcg8Ov4_-ijxTLQxJDjm2-IKCmI8l0AAsDo4sMeU-avSQp3F_E54gyB7f26z_KaE0FA/exec';
-    const totalMinutes = 1440, groupInterval = 15, groupSize = 14;
-    const letterRow = document.getElementById('letter-row'),
-          timeRow = document.getElementById('time-row'),
-          overallTotal = document.getElementById('overall-total'),
-          tableBody = document.getElementById('table-body'),
-          datePicker = document.getElementById('date-picker'),
-          statusEl = document.getElementById('status');
-    const allGroups = [], allDataCells = [];
-    let isLoading = false;
-    const fetchControllers = new Map();
+</style></head><body><div id="stage"><main class="app"><div id="status" role="status"></div><div id="detail" role="status"></div><div class="viewport" id="viewport"><table id="table"></table></div></main><div id="settingsShade"></div><dialog aria-modal="true" id="settings" aria-labelledby="settingsTitle"><div class="settings-title"><button id="menuBack" type="button" aria-label="Назад к настройкам" hidden><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="settings-heading"><span class="club-name">SKYMALL</span><span id="settingsTitle">Настройки</span></div><button type="button" id="settingsClose" aria-label="Закрыть"><svg class="ui-icon lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="menu-fields" id="menuFields"><div class="date-field menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4m8-4v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg> Дата</span><div class="date-nav"><button id="prev" aria-label="Предыдущий день"><svg class="ui-icon lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><input type="hidden" id="date" hidden><button class="date-display" type="button" id="dateOpen" aria-label="Дата" aria-controls="calendarPanel" aria-expanded="false"><span id="dateText"></span></button><button id="next" aria-label="Следующий день"><svg class="ui-icon lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-timer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4m-2 12 3-3"/><circle cx="12" cy="14" r="8"/></svg> Масштаб времени</span><div class="select-wrap"><input type="hidden" id="scale" value="15" hidden><button type="button" id="scaleOpen" class="menu-select" aria-controls="scalePanel" aria-expanded="false"><span id="scaleText">15 минут</span><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="menu-field"><span class="field-label"><svg class="ui-icon lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Перейти ко времени</span><div class="select-wrap"><input type="hidden" id="jump" value="600" hidden><button type="button" id="jumpOpen" class="menu-select" aria-controls="jumpPanel" aria-expanded="false"><span id="jumpText">10:00</span><svg class="ui-icon lucide lucide-chevron-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><div class="menu-actions"><button type="button" id="cyclePaletteOpen" aria-controls="cyclePalettePanel" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-.5a1.5 1.5 0 0 1 0-3H16a5 5 0 0 0 5-5c0-3-4-6-9-6Z"/></svg><span class="palette-button-text">Цвет циклов</span><span class="cycle-preview" aria-hidden="true"></span></button><button id="refresh"><svg class="ui-icon lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Обновить данные</button></div></div><section id="cyclePalettePanel" class="palette-panel" hidden><div class="palette-grid" role="group" aria-label="Цвет циклов"><button type="button" class="palette-swatch" data-color="#79c99c" style="--swatch:#79c99c" aria-label="Мягкий зелёный" aria-pressed="false" title="Мягкий зелёный"></button><button type="button" class="palette-swatch" data-color="#49b88d" style="--swatch:#49b88d" aria-label="Изумрудный" aria-pressed="false" title="Изумрудный"></button><button type="button" class="palette-swatch" data-color="#a7cc78" style="--swatch:#a7cc78" aria-label="Салатовый" aria-pressed="false" title="Салатовый"></button><button type="button" class="palette-swatch" data-color="#72bfe1" style="--swatch:#72bfe1" aria-label="Голубой" aria-pressed="false" title="Голубой"></button><button type="button" class="palette-swatch" data-color="#7c9fe9" style="--swatch:#7c9fe9" aria-label="Синий" aria-pressed="false" title="Синий"></button><button type="button" class="palette-swatch" data-color="#b3a0dc" style="--swatch:#b3a0dc" aria-label="Лавандовый" aria-pressed="false" title="Лавандовый"></button><button type="button" class="palette-swatch" data-color="#f4c477" style="--swatch:#f4c477" aria-label="Персиковый" aria-pressed="false" title="Персиковый"></button><button type="button" class="palette-swatch" data-color="#ee9fab" style="--swatch:#ee9fab" aria-label="Розовый" aria-pressed="false" title="Розовый"></button></div><div class="custom-color-controls"><div class="custom-color-heading"><span class="cycle-preview" aria-hidden="true"></span><span>Свой цвет</span><span id="cycleHex">#79C99C</span></div><label class="color-slider-row"><span>Оттенок</span><input type="range" id="cycleHue" min="0" max="359" step="1" value="147" aria-label="Оттенок"><output id="hueValue"></output></label><label class="color-slider-row"><span>Насыщенность</span><input type="range" id="cycleSaturation" min="0" max="100" step="1" value="42" aria-label="Насыщенность"><output id="satValue"></output></label><label class="color-slider-row"><span>Светлота</span><input type="range" id="cycleLightness" min="0" max="100" step="1" value="63" aria-label="Светлота"><output id="lightValue"></output></label></div><button id="cyclePaletteDone" type="button">Готово</button></section><section id="calendarPanel" class="picker-panel" hidden><div class="calendar-month"><button type="button" id="calendarPrev" aria-label="Предыдущий месяц"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="calendarMonthText"></span><button type="button" id="calendarNext" aria-label="Следующий месяц"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div id="calendarDays" role="group" aria-label="Дни месяца"></div><button type="button" id="calendarToday">Сегодня</button></section><section id="scalePanel" class="picker-panel" hidden><div class="option-grid" id="scaleOptions" role="group" aria-label="Масштаб времени"><button type="button" class="picker-option" data-scale="1" aria-pressed="false">1 минута</button><button type="button" class="picker-option" data-scale="5" aria-pressed="false">5 минут</button><button type="button" class="picker-option" data-scale="10" aria-pressed="false">10 минут</button><button type="button" class="picker-option" data-scale="15" aria-pressed="false">15 минут</button><button type="button" class="picker-option" data-scale="30" aria-pressed="false">30 минут</button><button type="button" class="picker-option" data-scale="60" aria-pressed="false">1 час</button></div></section><section id="jumpPanel" class="picker-panel" hidden><div class="option-grid time-grid" id="jumpOptions" role="group" aria-label="Время"><button type="button" class="picker-option" data-jump="0" aria-pressed="false">00:00</button><button type="button" class="picker-option" data-jump="60" aria-pressed="false">01:00</button><button type="button" class="picker-option" data-jump="120" aria-pressed="false">02:00</button><button type="button" class="picker-option" data-jump="180" aria-pressed="false">03:00</button><button type="button" class="picker-option" data-jump="240" aria-pressed="false">04:00</button><button type="button" class="picker-option" data-jump="300" aria-pressed="false">05:00</button><button type="button" class="picker-option" data-jump="360" aria-pressed="false">06:00</button><button type="button" class="picker-option" data-jump="420" aria-pressed="false">07:00</button><button type="button" class="picker-option" data-jump="480" aria-pressed="false">08:00</button><button type="button" class="picker-option" data-jump="540" aria-pressed="false">09:00</button><button type="button" class="picker-option" data-jump="600" aria-pressed="false">10:00</button><button type="button" class="picker-option" data-jump="660" aria-pressed="false">11:00</button><button type="button" class="picker-option" data-jump="720" aria-pressed="false">12:00</button><button type="button" class="picker-option" data-jump="780" aria-pressed="false">13:00</button><button type="button" class="picker-option" data-jump="840" aria-pressed="false">14:00</button><button type="button" class="picker-option" data-jump="900" aria-pressed="false">15:00</button><button type="button" class="picker-option" data-jump="960" aria-pressed="false">16:00</button><button type="button" class="picker-option" data-jump="1020" aria-pressed="false">17:00</button><button type="button" class="picker-option" data-jump="1080" aria-pressed="false">18:00</button><button type="button" class="picker-option" data-jump="1140" aria-pressed="false">19:00</button><button type="button" class="picker-option" data-jump="1200" aria-pressed="false">20:00</button><button type="button" class="picker-option" data-jump="1260" aria-pressed="false">21:00</button><button type="button" class="picker-option" data-jump="1320" aria-pressed="false">22:00</button><button type="button" class="picker-option" data-jump="1380" aria-pressed="false">23:00</button></div></section></dialog></div><script>
+const URL_BASE='https://gntmfiuqvjyfhgjrqxim.supabase.co', KEY='ВСТАВЬ_PUBLISHABLE_KEY_SKYMALL';
+const $=id=>document.getElementById(id), date=$('date'), table=$('table'), viewport=$('viewport');
+const TIME_SCALE_KEY='skymall_pinspotter_time_scale';
+const validTimeScale=value=>['1','5','10','15','30','60'].includes(String(value));
+function readTimeScale(){
+  try{
+    const pair=document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith(TIME_SCALE_KEY+'='));
+    const value=pair?decodeURIComponent(pair.slice(TIME_SCALE_KEY.length+1)):'';
+    if(validTimeScale(value))return value;
+  }catch(e){}
+  try{const saved=localStorage.getItem(TIME_SCALE_KEY);if(validTimeScale(saved))return saved}catch(e){}
+  return '15';
+}
+function saveTimeScale(value){
+  value=String(value);if(!validTimeScale(value))return;
+  try{document.cookie=TIME_SCALE_KEY+'='+encodeURIComponent(value)+'; Max-Age=31536000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}
+  try{localStorage.setItem(TIME_SCALE_KEY,value)}catch(e){}
+}
+const DEFAULT_CYCLE_COLOR='#79c99c';
+const CYCLE_COLOR_KEY='skymall_pinspotter_cycle_color';
+let cycleColor=DEFAULT_CYCLE_COLOR;
+const validCycleColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
+function readCycleColor(){
+  try {
+    const pair=document.cookie.split(';').map(x=>x.trim()).find(x=>x.startsWith(CYCLE_COLOR_KEY+'='));
+    const value=pair?decodeURIComponent(pair.slice(CYCLE_COLOR_KEY.length+1)):'';
+    if(validCycleColor(value))return value.toLowerCase();
+  }catch(e){}
+  try {const fallback=localStorage.getItem(CYCLE_COLOR_KEY);if(validCycleColor(fallback))return fallback.toLowerCase()}catch(e){}
+  return DEFAULT_CYCLE_COLOR;
+}
+function hexToHsl(hex){
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
+  let h=0,s=0;
+  if(d){
+    s=d/(1-Math.abs(2*l-1));
+    h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;
+    h=(h*60+360)%360;
+  }
+  return [Math.round(h)%360,Math.round(s*100),Math.round(l*100)];
+}
+function hslToHex(h,s,l){
+  s/=100;l/=100;
+  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  const rgb=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+  return '#'+rgb.map(n=>Math.round((n+m)*255).toString(16).padStart(2,'0')).join('');
+}
+function updateColorSliders(){
+  const h=Number($('cycleHue').value),s=Number($('cycleSaturation').value),l=Number($('cycleLightness').value);
+  $('hueValue').textContent=h+'°';$('satValue').textContent=s+'%';$('lightValue').textContent=l+'%';
+  $('cycleSaturation').style.setProperty('--slider-track','linear-gradient(to right,hsl('+h+' 0% '+l+'%),hsl('+h+' 100% '+l+'%))');
+  $('cycleLightness').style.setProperty('--slider-track','linear-gradient(to right,#000,hsl('+h+' '+s+'% 50%),#fff)');
+}
+function applyCycleColor(value,save=false,syncSliders=true){
+  if(!validCycleColor(value))return;
+  cycleColor=value.toLowerCase();
+  document.documentElement.style.setProperty('--state-cycle',cycleColor);
+  $('cycleHex').textContent=cycleColor.toUpperCase();
+  document.querySelectorAll('.palette-swatch').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.color===cycleColor)));
+  if(syncSliders){
+    const [h,s,l]=hexToHsl(cycleColor);
+    $('cycleHue').value=h;$('cycleSaturation').value=s;$('cycleLightness').value=l;
+  }
+  updateColorSliders();
+  if(save){
+    try{document.cookie=CYCLE_COLOR_KEY+'='+encodeURIComponent(cycleColor)+'; Max-Age=31536000; Path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}catch(e){}
+    try{localStorage.setItem(CYCLE_COLOR_KEY,cycleColor)}catch(e){}
+  }
+}
+function applySliderColor(){
+  const h=Number($('cycleHue').value),s=Number($('cycleSaturation').value),l=Number($('cycleLightness').value);
+  applyCycleColor(hslToHex(h,s,l),true,false);
+}
+['cycleHue','cycleSaturation','cycleLightness'].forEach(id=>$(id).addEventListener('input',applySliderColor));
+document.querySelectorAll('.palette-swatch').forEach(button=>button.onclick=()=>applyCycleColor(button.dataset.color,true));
+applyCycleColor(readCycleColor());
 
-    function formatMinutes(mins) {
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      return `${h}ч ${m}м`;
-    }
+const menuPanels={main:'menuFields',date:'calendarPanel',scale:'scalePanel',jump:'jumpPanel',color:'cyclePalettePanel'};
+const menuTitles={main:'Настройки',date:'Выбор даты',scale:'Масштаб времени',jump:'Перейти ко времени',color:'Цвет циклов'};
+const menuTriggers={date:'dateOpen',scale:'scaleOpen',jump:'jumpOpen',color:'cyclePaletteOpen'};
+const scaleNames={'1':'1 минута','5':'5 минут','10':'10 минут','15':'15 минут','30':'30 минут','60':'1 час'};
+let menuPage='main',settingsEntry='main',calendarYear=0,calendarMonth=0;
+function syncMenuValues(){
+  $('scaleText').textContent=scaleNames[$('scale').value]||scaleNames['15'];
+  $('jumpText').textContent=time(Number($('jump').value));
+  document.querySelectorAll('[data-scale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scale===$('scale').value)));
+  document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jump===$('jump').value)));
+}
+function showMenuPage(page,focus=true){
+  if(!menuPanels[page])return;
+  const previous=menuPage;menuPage=page;
+  Object.entries(menuPanels).forEach(([name,id])=>$(id).hidden=name!==page);
+  $('menuBack').hidden=page==='main';
+  $('settingsTitle').textContent=menuTitles[page];
+  Object.entries(menuTriggers).forEach(([name,id])=>$(id).setAttribute('aria-expanded',String(name===page)));
+  $('settings').scrollTop=0;
+  if(page==='date'){
+    const [y,m]=date.value.split('-').map(Number);
+    calendarYear=y;calendarMonth=m-1;renderCalendar();
+  }
+  syncMenuValues();
+  if(focus&&!matchMedia('(pointer: coarse)').matches&&$('settings').open){
+    (page==='main'&&menuTriggers[previous]?$(menuTriggers[previous]):$('menuBack')).focus({preventScroll:true});
+  }
+}
+function renderCalendar(){
+  const first=new Date(Date.UTC(calendarYear,calendarMonth,1,12));
+  const length=new Date(Date.UTC(calendarYear,calendarMonth+1,0,12)).getUTCDate();
+  const start=(first.getUTCDay()+6)%7;
+  const today=kyiv(new Date()).slice(0,10);
+  $('calendarMonthText').textContent=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(first).replace(/ г\.$/,'');
+  let html='';
+  for(let i=0;i<start;i++)html+='<span aria-hidden="true"></span>';
+  for(let i=1;i<=length;i++){
+    const day=new Date(Date.UTC(calendarYear,calendarMonth,i,12)).toISOString().slice(0,10);
+    html+='<button type="button" class="calendar-day" data-date="'+day+'" data-today="'+String(day===today)+'" aria-label="'+day.split('-').reverse().join('.')+'" aria-pressed="'+String(day===date.value)+'">'+i+'</button>';
+  }
+  $('calendarDays').innerHTML=html;
+}
+function shiftCalendarMonth(delta){
+  const d=new Date(Date.UTC(calendarYear,calendarMonth+delta,1,12));
+  calendarYear=d.getUTCFullYear();calendarMonth=d.getUTCMonth();renderCalendar();
+}
+function chooseDate(value){
+  date.value=value;dateChoicePending=true;syncDateDisplay();if(settingsEntry==='date')closeSettings();else showMenuPage('main');load();
+}
+$('dateOpen').onclick=()=>showMenuPage('date');
+$('scaleOpen').onclick=()=>showMenuPage('scale');
+$('jumpOpen').onclick=()=>showMenuPage('jump');
+$('cyclePaletteOpen').onclick=()=>showMenuPage('color');
+$('cyclePaletteDone').onclick=()=>showMenuPage('main');
+$('menuBack').onclick=()=>{if(settingsEntry==='date'&&menuPage==='date')closeSettings();else showMenuPage('main');};
+$('calendarPrev').onclick=()=>shiftCalendarMonth(-1);
+$('calendarNext').onclick=()=>shiftCalendarMonth(1);
+$('calendarToday').onclick=()=>chooseDate(kyiv(new Date()).slice(0,10));
+$('calendarDays').onclick=e=>{
+  const button=e.target.closest('[data-date]');if(button)chooseDate(button.dataset.date);
+};
+$('scaleOptions').onclick=e=>{
+  const button=e.target.closest('[data-scale]');if(!button)return;
+  $('scale').value=button.dataset.scale;syncMenuValues();showMenuPage('main');$('scale').onchange();
+};
+$('jumpOptions').onclick=e=>{
+  const button=e.target.closest('[data-jump]');if(!button)return;
+  $('jump').value=button.dataset.jump;syncMenuValues();showMenuPage('main');$('jump').onchange();
+};
 
-    function toggleGroup(idxs) {
-      idxs.forEach(i => {
-        [timeRow, letterRow].forEach(row => {
-          if (row.children[i+2]) row.children[i+2].classList.toggle('hidden-column');
-        });
-        tableBody.querySelectorAll('tr').forEach(tr => {
-          if (tr.children[i+2]) tr.children[i+2].classList.toggle('hidden-column');
-        });
-      });
-    }
+const time=i=>String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0');
+const fmt=n=>Math.floor(n/60)+'ч '+n%60+'м';
+const kyiv=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+let deviceIds=[],rows=[],expanded=new Set(),controller,seq=0,initialJumpPending=true,dateChoicePending=false;
+function status(text='',error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
+let lastValidDate='';
+function syncDateDisplay(){
+  if(!date.value)date.value=lastValidDate||kyiv(new Date()).slice(0,10);
+  lastValidDate=date.value;
+  const [year,month,day]=date.value.split('-');
+  const formatted=day+'.'+month+'.'+year;
+  $('dateText').textContent=formatted;
+  $('dateOpen').setAttribute('aria-label','Дата: '+formatted);
+  const headerDate=$('tableDateOpen');
+  if(headerDate){
+    headerDate.textContent=day+'.'+month;
+    headerDate.setAttribute('aria-label','Выбрать дату: '+formatted);
+    headerDate.setAttribute('title','Выбрать дату: '+formatted);
+  }
+}
 
-    function areAllHidden() {
-      return allGroups.every(g => {
-        const el = timeRow.children[g[0]+2];
-        return el && el.classList.contains('hidden-column');
-      });
-    }
+function dayShift(n){const d=new Date(date.value+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);date.value=d.toISOString().slice(0,10);dateChoicePending=true;load()}
+function makeRows(data){const map=new Map(data.map(r=>[r.device_id,r]));return deviceIds.map(device=>{const r=map.get(device), states=new Uint8Array(1440);if(!r)return {states,count:null,active:0};const h=new Set(r.heartbeat_times.map(v=>v.slice(0,5))),s=new Set(r.sensor_times.map(v=>v.slice(0,5)));const stamp=kyiv(new Date(r.updated_at)), cutoff=stamp.slice(0,10)===date.value?stamp.slice(11,16):'24:00';let active=0;for(let m=0;m<1440;m++){const t=time(m);states[m]=s.has(t)?3:h.has(t)?2:t>=cutoff?0:1;if(states[m]===3)active++}return {states,count:r.sensor_count,active}})}
+function columns(){const step=Number($('scale').value),out=[];for(let i=0;i<1440;i+=step){if(step>1&&expanded.has(i)){for(let j=i;j<i+step;j++)out.push({start:j,len:1,parent:i,first:j===i})}else out.push({start:i,len:step,parent:i,first:true})}return out}
+function render(anchor){const cols=columns(),step=Number($('scale').value);table.style.setProperty('--column-count',cols.length);let html='<thead><tr><th class="lane"><button id="settingsOpen" aria-label="Настройки" title="Настройки"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></th><th class="sum"><button type="button" id="tableDateOpen" aria-label="Выбрать дату" aria-controls="calendarPanel"></button></th>';for(const c of cols){html+=`<th data-start="${c.start}" class="${c.start%60===0?'hourstart':''}"><button data-group="${c.parent}" ${step===1?'disabled':''}>${time(c.start)}${step>1&&c.first?'<small class="'+(expanded.has(c.parent)?'collapse-mark':'expand-mark')+'">'+(expanded.has(c.parent)?'−':'+')+'</small>':''}</button></th>`}html+='</tr></thead><tbody>';rows.forEach((r,i)=>{html+=`<tr><th class="lane">${deviceIds[i]}</th><th class="sum" title="Суточный счётчик: ${r.count??'нет данных'}">${r.count===null?'—':fmt(r.active)}</th>`;for(const c of cols){const n=[0,0,0,0];for(let j=c.start;j<c.start+c.len;j++)n[r.states[j]]++;const cls=n[3]===c.len?'cycle':n[2]===c.len?'on':n[1]===c.len?'off':n[0]===c.len?'unknown':'mixed';html+=`<td class="${cls} ${c.start%60===0?'hourstart':''}" data-lane="${i}" data-start="${c.start}" data-len="${c.len}" style="--active:${n[3]/c.len*100}%;--online:${(n[3]+n[2])/c.len*100}%;--known:${(c.len-n[0])/c.len*100}%"></td>`}html+='</tr>'});table.innerHTML=html+'</tbody>';syncDateDisplay();fitEqualRows();if(anchor!==undefined)jump(anchor)}
+function jump(m,center=false){
+  const minute=Math.max(0,Math.min(1439,Math.floor(Number(m))));
+  if(!Number.isFinite(minute))return;
+  const column=columns().find(c=>minute>=c.start&&minute<c.start+c.len);
+  const start=column?column.start:minute;
+  const th=table.querySelector('thead th[data-start="'+start+'"]');
+  if(!th)return;
+  if(center){
+    // Use the actual rendered centers, following the rotated stage's horizontal axis.
+    const cellRect=th.getBoundingClientRect(),viewRect=viewport.getBoundingClientRect();
+    const rotated=$('stage').classList.contains('rotated');
+    const delta=rotated?(cellRect.top+cellRect.bottom-viewRect.top-viewRect.bottom)/2
+                       :(cellRect.left+cellRect.right-viewRect.left-viewRect.right)/2;
+    const maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+    viewport.scrollLeft=Math.max(0,Math.min(maxScroll,viewport.scrollLeft+delta));
+  }else{
+    viewport.scrollLeft=th.offsetLeft-table.querySelector('.lane').offsetWidth-table.querySelector('.sum').offsetWidth;
+  }
+}
+function currentKyivMinute(stamp=kyiv(new Date())){
+  const [hours,minutes]=stamp.slice(11,16).split(':').map(Number);
+  return hours*60+minutes;
+}
+function positionAfterLoad(oldScroll){
+  const now=kyiv(new Date());
+  if((initialJumpPending||dateChoicePending)&&date.value===now.slice(0,10)){
+    const minute=currentKyivMinute(now);
+    $('jump').value=String(minute);
+    syncMenuValues();
+    jump(minute,true);
+  }else if(initialJumpPending){
+    $('jump').value='600';
+    syncMenuValues();
+    jump(600);
+  }else{
+    viewport.scrollLeft=oldScroll;
+  }
+  initialJumpPending=false;
+  dateChoicePending=false;
+}
 
-    function toggleAll(forceHide=null) {
-      const shouldHide = forceHide !== null ? forceHide : !areAllHidden();
-      allGroups.forEach(g => {
-        const el = timeRow.children[g[0]+2];
-        if (el) {
-          const hidden = el.classList.contains('hidden-column');
-          if (hidden !== shouldHide) toggleGroup(g);
-        }
-      });
-      document.querySelectorAll('.toggle-btn').forEach(b => b.textContent = shouldHide ? '+' : '–');
-    }
+let devicesLoadedAt=0;
+async function loadDevices(signal){
+  if(Date.now()-devicesLoadedAt<300000 && deviceIds.length)return;
+  const found=[];
+  let last=null;
+  while(true){
+    const q=new URLSearchParams({select:'device_id',order:'device_id.asc',limit:'1'});
+    if(last!==null)q.set('device_id','gt.'+last);
+    const res=await fetch(URL_BASE+'/rest/v1/pinspotter_daily?'+q,{headers:{apikey:KEY},signal});
+    if(!res.ok)throw Error('Список машин: HTTP '+res.status);
+    const data=await res.json();
+    if(!data.length)break;
+    last=data[0].device_id;found.push(last);
+  }
+  if(signal.aborted)return;
+  deviceIds=found;devicesLoadedAt=Date.now();
+}
+async function load(){syncDateDisplay();const id=++seq;controller?.abort();controller=new AbortController();const oldScroll=viewport.scrollLeft;$('detail').textContent='';status('Загрузка…');try{await loadDevices(controller.signal);if(id!==seq)return;const q=new URLSearchParams({select:'device_id,event_date,heartbeat_times,sensor_times,sensor_count,updated_at',event_date:'eq.'+date.value,order:'device_id.asc'});const res=await fetch(URL_BASE+'/rest/v1/pinspotter_daily?'+q,{headers:{apikey:KEY},signal:controller.signal});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(id!==seq)return;deviceIds=[...new Set([...deviceIds,...data.map(r=>r.device_id)])].sort((a,b)=>a-b);rows=makeRows(data);render();positionAfterLoad(oldScroll);status(data.length?'':'За выбранную дату нет данных.')}catch(e){if(id===seq&&e.name!=='AbortError')status('Не удалось загрузить данные: '+e.message,true)}}
+function toggleGroup(i){if(Number($('scale').value)===1)return;if(expanded.has(i))expanded.delete(i);else expanded.add(i);render(i)}
+let touchTap=null,lastTouchToggle=-Infinity;
+viewport.addEventListener('touchstart',e=>{const b=e.target.closest('button[data-group],#settingsOpen,#tableDateOpen');touchTap=b&&!b.disabled&&e.touches.length===1?{page:b.id==='settingsOpen'?'main':b.id==='tableDateOpen'?'date':null,group:Number(b.dataset.group),x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+viewport.addEventListener('touchmove',e=>{if(touchTap&&(e.touches.length!==1||Math.hypot(e.touches[0].clientX-touchTap.x,e.touches[0].clientY-touchTap.y)>10))touchTap=null;},{passive:true});
+viewport.addEventListener('touchcancel',()=>{touchTap=null;},{passive:true});
+viewport.addEventListener('touchend',e=>{const tap=touchTap;touchTap=null;if(!tap||e.touches.length||!e.changedTouches.length)return;const t=e.changedTouches[0];if(Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>10)return;if(e.cancelable)e.preventDefault();lastTouchToggle=performance.now();if(tap.page)openSettings(tap.page);else toggleGroup(tap.group);},{passive:false});
+table.addEventListener('click',e=>{if(performance.now()-lastTouchToggle<500)return;if(e.target.closest('#settingsOpen')){openSettings();return;}if(e.target.closest('#tableDateOpen')){openSettings('date');return;}const b=e.target.closest('button[data-group]');if(b){if(!b.disabled)toggleGroup(Number(b.dataset.group));return}const c=e.target.closest('td[data-lane]');if(!c)return;const i=Number(c.dataset.lane),start=Number(c.dataset.start),len=Number(c.dataset.len),n=[0,0,0,0];for(let j=start;j<start+len;j++)n[rows[i].states[j]]++;$('detail').textContent=`Дорожка ${deviceIds[i]} · ${time(start)}${len>1?'–'+time(start+len-1):''} · Цикл: ${n[3]} мин · Включён без цикла: ${n[2]} · Нет сигнала: ${n[1]} · Нет данных: ${n[0]}`});
+function openSettings(page='main'){const d=$('settings');if(d.open)return;settingsEntry=page;showMenuPage(page,false);d.setAttribute('open','');$('settingsShade').classList.add('visible');document.querySelector('.app').inert=true; if(!matchMedia('(pointer: coarse)').matches)$('settingsClose').focus({preventScroll:true});}
+function closeSettings(){const d=$('settings');if(!d.open)return;d.removeAttribute('open');showMenuPage('main',false);$('settingsShade').classList.remove('visible');document.querySelector('.app').inert=false;const x=viewport.scrollLeft;$(settingsEntry==='date'?'tableDateOpen':'settingsOpen')?.focus({preventScroll:true});settingsEntry='main';viewport.scrollLeft=x;}
+$('settingsClose').onclick=closeSettings;$('settingsShade').onclick=closeSettings;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('settings').open){e.preventDefault();if(menuPage!=='main'&&settingsEntry!=='date')showMenuPage('main');else closeSettings();}});
+function orientStage(){
+ const stage=$('stage'),vv=window.visualViewport,w=Math.round(vv?.width||document.documentElement.clientWidth),h=Math.round(vv?.height||window.innerHeight);
+ const mobile=matchMedia('(pointer: coarse)').matches||(navigator.maxTouchPoints>0&&Math.min(w,h)<600);
+ const rotate=mobile&&h>w, sw=rotate?h:w, sh=rotate?w:h;
+ stage.style.setProperty('--screen-w',w+'px');
+ stage.style.setProperty('--stage-w',sw+'px');stage.style.setProperty('--stage-h',sh+'px');
+ stage.classList.toggle('rotated',rotate);stage.classList.toggle('wide-menu',sw>=480&&sh<=550);
+ requestAnimationFrame(fitEqualRows);
+}
+window.addEventListener('resize',orientStage);window.visualViewport?.addEventListener('resize',orientStage);orientStage();
+$('scale').onchange=()=>{saveTimeScale($('scale').value);expanded.clear();render(Number($('jump').value))};$('jump').onchange=()=>jump(Number($('jump').value));$('prev').onclick=()=>dayShift(-1);$('next').onclick=()=>dayShift(1);$('refresh').onclick=load;date.onchange=load;
 
-    function makeBtn(idxs, title) {
-      const btn = document.createElement('div');
-      btn.className = 'toggle-btn';
-      btn.title = title;
-      btn.textContent = '+';
-      let last = 0;
-      btn.onclick = (e) => {
-        e.stopPropagation(); // Предотвращаем всплытие
-        const now = Date.now();
-        if (now - last < 300) toggleAll(!areAllHidden());
-        else {
-          toggleGroup(idxs);
-          btn.textContent = timeRow.children[idxs[0]+2].classList.contains('hidden-column') ? '+' : '–';
-        }
-        last = now;
-      };
-      return btn;
-    }
-
-    function buildHeaders() {
-      const fragL = document.createDocumentFragment(), fragT = document.createDocumentFragment();
-      for (let i = 1; i <= totalMinutes; i++) {
-        const thL = document.createElement('th'); 
-        fragL.appendChild(thL);
-        const h = Math.floor((i - 1) / 60), m = (i - 1) % 60;
-        const thT = document.createElement('th');
-        thT.innerHTML = `<div class="hour">${String(h).padStart(2,'0')}</div><div class="minute">${String(m).padStart(2,'0')}</div>`;
-        fragT.appendChild(thT);
-        if ((h*60 + m) % groupInterval === 0) {
-          const start = (h*60 + m) === 0 ? 1 : (h*60 + m) + 1;
-          const end = Math.min(start + groupSize - 1, totalMinutes - 1);
-          const idxs = [];
-          for (let j = start; j <= end; j++) idxs.push(j);
-          if (idxs.length) {
-            fragL.lastChild.appendChild(makeBtn(idxs, `Свернуть/развернуть ${formatMinutes(idxs[0])}–${formatMinutes(idxs[idxs.length-1])}`));
-            allGroups.push(idxs);
-          }
-        }
-      }
-      letterRow.appendChild(fragL);
-      timeRow.appendChild(fragT);
-    }
-
-    function buildBody() {
-      const frag = document.createDocumentFragment();
-      for (let lane = 0; lane < 16; lane++) {
-        const tr = document.createElement('tr');
-        const thLane = document.createElement('th'); 
-        thLane.textContent = lane + 1; 
-        tr.appendChild(thLane);
-        const thCount = document.createElement('th'); 
-        tr.appendChild(thCount);
-        const cells = [];
-        for (let i = 0; i < totalMinutes; i++) {
-          const td = document.createElement('td');
-          tr.appendChild(td);
-          cells.push(td);
-        }
-        frag.appendChild(tr);
-        allDataCells.push({ header: thCount, cells });
-      }
-      tableBody.appendChild(frag);
-    }
-
-    function clearRows() {
-      fetchControllers.forEach(controller => controller.abort());
-      fetchControllers.clear();
-      overallTotal.textContent = '0ч 0м';
-      allDataCells.forEach(r => {
-        r.header.textContent = '';
-        r.cells.forEach(c => {
-          c.classList.remove('active-cell');
-          c.textContent = '';
-          c.style.color = '';
-        });
-      });
-    }
-
-    function setStatus(message, isError = false) {
-      console.log(message);
-      if (isError) {
-        console.error(message);
-      }
-    }
-
-    async function loadLaneData(idx, selectedDate) {
-      const controller = new AbortController();
-      fetchControllers.set(idx, controller);
-      try {
-        const url = `${SCRIPT_URL}?action=getData&index=${idx}&date=${selectedDate}&t=${Date.now()}`;
-        const response = await fetch(url, { signal: controller.signal });
-        if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`);
-        const data = await response.json();
-        if (data.error) throw new Error(data.error);
-        return data;
-      } finally { fetchControllers.delete(idx); }
-    }
-
-    async function loadData() {
-      if (!datePicker.value || isLoading) return;
-      isLoading = true;
-      clearRows();
-      setStatus('Загрузка данных...');
-      const selectedDate = datePicker.value;
-      let done = 0, sumAll = 0;
-      const errors = [];
-      const promises = [];
-      try {
-        for (let idx = 0; idx < allDataCells.length; idx++) {
-          promises.push(
-            loadLaneData(idx, selectedDate)
-              .then(data => {
-                const row = allDataCells[idx];
-                let sum = 0;
-                row.cells.forEach((cell, i) => {
-                  const time = `${String(Math.floor(i/60)).padStart(2,'0')}:${String(i%60).padStart(2,'0')}`;
-                  cell.classList.remove('active-cell');
-                  if (data.c && data.c.includes(time)) { 
-                    cell.classList.add('active-cell'); 
-                    cell.textContent = '🎳'; 
-                    sum++; 
-                  }
-                  else if (data.b && data.b.includes(time)) { 
-                    cell.textContent = ''; 
-                    cell.style.color = 'black'; 
-                  }
-                  else { 
-                    cell.textContent = '⚡︎'; 
-                    cell.style.color = '#dc143c'; 
-                  }
-                });
-                row.header.textContent = formatMinutes(sum);
-                sumAll += sum;
-                done++;
-                setStatus(`Загружено ${done} из 16 дорожек...`);
-              })
-              .catch(err => { 
-                console.error(`Ошибка дорожки ${idx+1}:`, err); 
-                errors.push(`Дорожка ${idx+1}: ${err.message}`); 
-                done++; 
-              })
-          );
-        }
-        await Promise.allSettled(promises);
-        overallTotal.textContent = formatMinutes(sumAll);
-        if (errors.length > 0) {
-          setStatus(`Загрузка завершена с ошибками: ${errors.join('; ')}`, true);
-        } else {
-          setStatus(`Данные за ${selectedDate} успешно загружены. Всего: ${formatMinutes(sumAll)}`);
-        }
-      } catch (error) { 
-        console.error('Общая ошибка:', error); 
-        setStatus(`Ошибка загрузки: ${error.message}`, true); 
-      }
-      finally { isLoading = false; }
-    }
-
-    function init() {
-      buildHeaders();
-      buildBody();
-      datePicker.addEventListener('change', loadData);
-      
-      // Добавляем обработчики для подсветки строк и столбцов
-      document.addEventListener('mouseover', function(e) {
-        if (e.target.tagName === 'TD' || e.target.tagName === 'TH') {
-          const cell = e.target;
-          const ci = cell.cellIndex;
-          const row = cell.parentElement;
-          
-          // Подсветка строки
-          if (row && row.tagName === 'TR') {
-            row.querySelectorAll('td, th').forEach(c => c.classList.add('hover-row'));
-          }
-          
-          // Подсветка столбца
-          if (ci >= 0) {
-            document.querySelectorAll(`#main-table tr`).forEach(r => {
-              const c = r.children[ci];
-              if (c) c.classList.add('hover-col');
-            });
-          }
-        }
-      });
-      
-      document.addEventListener('mouseout', function(e) {
-        if (e.target.tagName === 'TD' || e.target.tagName === 'TH') {
-          document.querySelectorAll('.hover-row, .hover-col').forEach(el => {
-            el.classList.remove('hover-row', 'hover-col');
-          });
-        }
-      });
-      
-      // Устанавливаем сегодняшнюю дату по умолчанию
-      const t = new Date();
-      const iso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-      datePicker.value = iso;
-      
-      // Инициализация группировки
-      setTimeout(() => toggleAll(true), 100);
-      
-      // Обработчик клика по логотипу
-      document.getElementById('logo-wrapper').addEventListener('click', () => { 
-        datePicker.click(); 
-      });
-      
-      // Загрузка данных
-      setTimeout(loadData, 500);
-      
-      // Предотвращаем масштабирование при двойном тапе на мобильных
-      let lastTouchEnd = 0;
-      document.addEventListener('touchend', function(event) {
-        const now = Date.now();
-        if (now - lastTouchEnd <= 300) {
-          event.preventDefault();
-        }
-        lastTouchEnd = now;
-      }, false);
-    }
-
-    window.addEventListener('load', init);
-  </script>
-</body>
-</html>
+function fitEqualRows(){
+  const available=viewport.clientHeight;
+  const heading=Math.min(36,Math.max(16,Math.floor(available*0.08)));
+  const lane=Math.max(0,(available-heading)/Math.max(1,deviceIds.length));
+  table.style.setProperty('--heading-height',heading+'px');
+  table.style.setProperty('--lane-height',lane+'px');
+}
+new ResizeObserver(fitEqualRows).observe(viewport);
+window.addEventListener('resize',fitEqualRows);
+fitEqualRows();
+$('scale').value=readTimeScale();$('jump').value=String(currentKyivMinute());date.value=kyiv(new Date()).slice(0,10);syncMenuValues();load();
+setInterval(()=>{if(date.value===kyiv(new Date()).slice(0,10))load();},300000);
+</script></body></html>
